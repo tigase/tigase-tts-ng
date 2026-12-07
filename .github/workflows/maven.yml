@@ -24,13 +24,15 @@ jobs:
             tigase-snapshot:INTERNALREPO_USERNAME:INTERNALREPO_PASSWORD
 
       - name: Build & test
+        # just build without running tests as they require particular environment / config
         run: |
-          mvn -B --no-transfer-progress -U -Pdist clean test
+          mvn -B --no-transfer-progress -U -Pdist clean -DskipTests
 
       - name: Deploy
         if: github.event_name != 'pull_request'
+        # just build without running tests as they require particular environment / config
         run: |
-          mvn -B --no-transfer-progress -U -Pdist deploy
+          mvn -B --no-transfer-progress -U -Pdist deploy -DskipTests
         env:
           INTERNALREPO_USERNAME: ${{ secrets.TIGASE_INTERNALREPO_USERNAME }}
           INTERNALREPO_PASSWORD: ${{ secrets.TIGASE_INTERNALREPO_PASSWORD }}
